@@ -20,3 +20,9 @@ lake env sh -c 'export LEAN_PATH="$2:$LEAN_PATH"
 ~~~
 
 Lean 4.35.0 reported propext, Classical.choice and Quot.sound for the audited declarations. The original Lean code and explanation are licensed under CC BY 4.0.
+
+## Abelian normal subgroups in the reduced case
+
+Lean combines the absence of nontrivial finite normal subgroups and the absence of nontrivial locally finite normal subgroups of odd element orders. Under both reductions, a periodic group with the marked self-centralizing Klein four has no nontrivial abelian normal subgroup. In an abelian normal subgroup, the elements whose square is one form a finite normal subgroup of the ambient group. If it is trivial, periodicity forces all element orders in the abelian subgroup to be odd. A finitely generated abelian torsion group is finite, so the entire abelian subgroup is locally finite and the odd-order reduction applies. The general question remains open. [Two-torsion proof by auricautolive-cell](https://github.com/lean4human/L4H-20261217-153452-2A09-SelfCentralizingKleinFour/issues/2#issuecomment-7855595520)
+
+After checking the frozen target, build `ElementaryTwoTorsion`, `TwoTorsion` and `AbelianNormalReduction` with Lean 4.35.0, pinned Mathlib, trust level zero and warnings treated as errors. Both reused files are available under CC BY 4.0 and include attribution.
