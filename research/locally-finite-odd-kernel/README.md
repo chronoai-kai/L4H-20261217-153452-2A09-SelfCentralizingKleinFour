@@ -32,3 +32,18 @@ After checking the frozen target, build `ElementaryTwoTorsion`, `TwoTorsion` and
 Lean verifies a conditional counterexample. Suppose a Klein four group acts by automorphisms on an infinite finitely generated periodic group, and the identity is the only element fixed by the whole Klein four. The complement in the semidirect product is self-centralizing because any element centralizing it must have a fixed first coordinate. The semidirect product is periodic because a positive power of any element lies in the periodic normal subgroup. The normal subgroup is infinite and finitely generated, so local finiteness fails. The existence of such an action remains open here. [Written reduction and its action case](https://github.com/lean4human/L4H-20261217-153452-2A09-SelfCentralizingKleinFour/issues/2#issuecomment-7875837267)
 
 Run the replay above with `FixedPointFreeAction.lean` in place of `OddKernelDescent.lean`. The theorem `KleinFourReduction.periodic_fixed_point_free_action_suffices` uses propositional extensionality, classical choice and quotient soundness.
+
+## Three fixed factors in the odd-order branch
+
+Lean verifies existence and uniqueness of the ordered product of elements fixed by the three nonidentity members of the Klein four action. Let the commuting involutions be $\alpha$ and $\gamma$, and set $\beta=\alpha\gamma$. The common fixed subgroup is trivial, and every element of the acted-on group has finite odd order. The proof verifies unique square roots and unique solutions to $t x^{-1} t=y$, then constructs the three factors using the square-root formulas in the written reduction. Lean also checks that a fixed subgroup on which a commuting involution acts with only the identity fixed is abelian. [Prior three-factor argument and formula](https://github.com/lean4human/L4H-20261217-153452-2A09-SelfCentralizingKleinFour/issues/2#issuecomment-7926863527)
+
+For a finite nonabelian check, take the order-27 group of triples over the field of three elements with multiplication $(x,y,z)(u,v,w)=(x+u,y+v,z+w+xv)$. Let $\alpha$ act by signs $(-,+,-)$ and $\gamma$ by $(+,-,-)$. Their common fixed subgroup consists of the identity. Exact enumeration verifies all 27 factorizations and agrees with the square-root formulas. For instance $(1,2,1)$ factors as $(0,2,0)(0,0,1)(1,0,0)$ in the stated order.
+
+With the same Lean 4.35.0 and Mathlib environment, copy `OddSquareRoots.lean` and `OddFactors.lean` to a scratch directory. Run these commands there with the scratch directory and built dependencies on `LEAN_PATH`.
+
+```sh
+lean --trust=0 -DwarningAsError=true -o OddSquareRoots.olean OddSquareRoots.lean
+lean --trust=0 -DwarningAsError=true OddFactors.lean
+```
+
+The axiom audits list `propext`, `Classical.choice` and `Quot.sound`. The quotient structure and the existence of an infinite example remain open here.
